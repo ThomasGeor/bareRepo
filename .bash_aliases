@@ -6,6 +6,11 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
+# useful for previous command rerun
+alias r='fc -s'
+
+alias awk-custom='/opt/gawk-custom/bin/awk'
+
 # espressif sdk aliases
 alias esp_idf_config='. $HOME/Projects/esp-idf/export.sh'
 alias esp='idf.py'

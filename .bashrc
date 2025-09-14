@@ -80,8 +80,8 @@ adjust_output_border
 PROMPT_DIR_TRIM=3
 SYSTEM_INFO="\[\e[0;0;36m\]\[ \w | Prc:\j \[\e[0m\]\n"
 USER_INFO="\[\e[0;0;32m\]\u@\h\$ \[\e[0m\]"
-RAM_TOTAL="$(awk '/MemTotal/ {printf "%d",$2;}' /proc/meminfo)"
-IP_ADDRESS="$(ip addr | awk 'BEGIN{ORS=" | "} /inet/ && /eth/ {print "IP: "$2}')"
+RAM_TOTAL="$(awk-custom '/MemTotal/ {printf "%d",$2;}' /proc/meminfo)"
+IP_ADDRESS="$(ip addr | awk-custom 'BEGIN{ORS=" | "} /inet/ && /eth/ {print "IP: "$2}')"
 
 system_stats (){
     adjust_output_border
@@ -89,8 +89,8 @@ system_stats (){
     if [ -f cpu_load.awk ];then
       CPU_LOAD="$(./cpu_load.awk)"
     fi
-    RAM_USAGE="$(awk -v total=$RAM_TOTAL 'BEGIN{ORS=" | "} /MemAvailable/ {print "RAM: "(1-($2/total))*100"%"}' /proc/meminfo)"
-    DISK_USAGE="$(df -T | awk 'BEGIN{ORS=" | "} /:\\/ {print $1,$6}')"
+    RAM_USAGE="$(awk-custom -v total=$RAM_TOTAL 'BEGIN{ORS=" | "} /MemAvailable/ {print "RAM: "(1-($2/total))*100"%"}' /proc/meminfo)"
+    DISK_USAGE="$(df -T | awk-custom 'BEGIN{ORS=" | "} /:\\/ {print $1,$6}')"
     # Internet speed test needs extra tool (eg speedtest).
     # It is very slow even in silent mode and is not worth the waiting time.
     #speedtest --progress=no --progress-update-interval=100 # Run it explicitly.

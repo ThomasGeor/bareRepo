@@ -1,4 +1,4 @@
-#! /bin/awk -f
+#! /opt/gawk-custom/bin/awk -f
 # $5 is the idle time of all CPU cores in /proc/stat
 BEGIN {
   ORS=" | "
